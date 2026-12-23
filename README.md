@@ -172,3 +172,6 @@ This is a demo, and some trust decisions are simplified:
 ## Author
 
 Built by [Arun Saravanen](https://www.linkedin.com/in/arunsaravanen/), ServiceNow Certified Technical Architect. Released under the [MIT License](LICENSE).
+
+I work at ServiceNow, views my own. This is a personal project, not a ServiceNow product, and ServiceNow does not
+endorse it.
