@@ -156,6 +156,13 @@ class NeedReplyError(Exception):
     """The recorded replies are used up: the model has to speak next."""
 
 
+class Block(SimpleNamespace):
+    """A reply block with the one method the eval code calls on the SDK's own blocks."""
+
+    def model_dump(self) -> dict:
+        return vars(self)
+
+
 class Recorded:
     """An Anthropic client that returns saved replies, so a conversation can be resumed or graded again."""
 
@@ -168,10 +175,10 @@ class Recorded:
             raise NeedReplyError(messages[self.seen :])
         self.seen = len(messages) + 1
         reply = self.replies.pop(0)
-        content = [SimpleNamespace(type="text", text=reply["text"])] if reply["text"] else []
+        content = [Block(type="text", text=reply["text"])] if reply["text"] else []
         for tool in reply["tools"]:
             self.n += 1
-            content.append(SimpleNamespace(type="tool_use", id=f"t{self.n}", name=tool["name"], input=tool["input"]))
+            content.append(Block(type="tool_use", id=f"t{self.n}", name=tool["name"], input=tool["input"]))
         return SimpleNamespace(content=content, stop_reason="tool_use" if reply["tools"] else "end_turn")
 
 
