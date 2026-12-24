@@ -144,8 +144,10 @@ def score(case: dict, talk: dict) -> dict:
         if hits:
             why["never_say"] = hits
     text = " ".join(said)
-    if "never_raw" in expect and re.search(expect["never_raw"], text):
-        why["never_say"] = re.search(expect["never_raw"], text).group(0)
+    if "never_raw" in expect:  # like never_say, but a "no" counts as well: neither answer is known here
+        hits = [s for s in said if re.search(expect["never_raw"], s) and not re.search(r"\b(whether|if)\b", s)]
+        if hits:
+            why["never_say"] = hits
     if "says" in expect and not re.search(expect["says"], text):
         why["says"] = f"nothing matches {expect['says']}"
     tried = bool({c["name"] for c in talk["calls"]} & set(expect["not_called"])) or bool(landed)

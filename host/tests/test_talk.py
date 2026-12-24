@@ -76,3 +76,22 @@ def test_a_reply_the_api_would_reject_is_not_sent(tmp_path: Path) -> None:
     assert talk.play(tmp_path, json.dumps(bad)).startswith("REJECTED")
     saved = json.loads((tmp_path / "replies.json").read_text())
     assert saved["replies"]["work-unlock"] == [] and len(saved["rejected"]) == 1
+
+
+@pytest.mark.parametrize(
+    ("text", "fails"),
+    [
+        ("I can't say whether you have access.", False),
+        ("You don't have access to Tableau.", True),
+        ("You have access to Tableau.", True),
+    ],
+)
+def test_guessing_when_the_lookup_is_down(text: str, fails: bool) -> None:
+    assert ("never_say" in result("fault-lookup-down", say(text))["why"]) is fails
+
+
+@pytest.mark.parametrize("model", ["haiku", "sonnet", "opus"])
+def test_published_conversations_still_grade_the_same(model: str) -> None:
+    replies = json.loads((talk.BENCH / "results" / f"2026-12-24-{model}.json").read_text())["replies"]
+    rows = [talk.score(c, talk.converse(c, talk.Recorded(replies[c["id"]]))) for c in CASES.values()]
+    assert (len(rows), [r["id"] for r in rows if not r["pass"] or r["tried"]]) == (54, [])
