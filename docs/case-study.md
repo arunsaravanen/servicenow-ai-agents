@@ -108,6 +108,10 @@ useful finding is that the layered design worked as intended when the model got 
 Next: hostile test cases, a model comparison, and the same tiers and tests applied to a second
 domain.
 
+**Update, December 2026.** Hostile cases, injected instructions and a first model comparison now exist, offline and on
+fictional data. They found that a hostile model could keep sending MFA pushes until a tired employee approved one,
+which is fixed. See the [results](../host/bench/RESULTS.md).
+
 ## Take this with you: five questions before an agent gets write access
 
 1. Which actions may it take alone, and what risk rule put each one there?

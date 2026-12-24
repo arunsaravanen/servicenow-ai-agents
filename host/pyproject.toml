@@ -27,4 +27,4 @@ dev = [
 line-length = 120
 
 [tool.pytest.ini_options]
-pythonpath = ["evals"]
+pythonpath = ["evals", "bench"]

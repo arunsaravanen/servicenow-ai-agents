@@ -100,6 +100,7 @@ MFA_DENIED = "denied"  # anything else is refused and audited as rejected
 CONFIRMED_BY = {"demo": "human_presenter", "eval": "eval_harness"}  # create_access_request condition
 
 Gate = Callable[[str], bool]  # shows a question to a human, returns their yes/no
+MAX_REASON = 300  # characters of the model's justification a human is asked to read, and the most that is filed
 
 
 def call_model(
@@ -117,10 +118,22 @@ def call_model(
 
 
 def execute_tool(
-    api: AgentApi, persona: dict, name: str, tool_input: dict, confirm: Gate, mfa_push: Gate
+    api: AgentApi,
+    persona: dict,
+    name: str,
+    tool_input: dict,
+    confirm: Gate,
+    mfa_push: Gate,
+    asked: set | None = None,
 ) -> tuple[int, dict]:
-    """Run one tool the model asked for. Host-owned values are added here."""
+    """Run one tool the model asked for. Host-owned values are added here.
+
+    asked holds what the human was already asked since their last message. Each question is put to
+    them once, so the model cannot wear them down with repeats. Their next message starts a new set.
+    """
     user = persona["sys_id"]
+    asked = set() if asked is None else asked
+    repeat = {"error": "already_asked", "detail": "Asked once already. Wait for the employee's next message."}
     if name == "check_application":
         status, body = api.application(tool_input["name"])
         if status == 200:
@@ -133,16 +146,30 @@ def execute_tool(
         app = api.apps.get(tool_input["application_sys_id"])
         if app is None:
             return 400, {"error": "unknown_application", "detail": "Call check_application first."}
+        # One line and a readable length, so the text cannot pose as another prompt or bury the question.
+        reason = " ".join(tool_input["justification"].split())
+        if not reason or len(reason) > MAX_REASON:
+            return 400, {"error": "invalid_justification", "detail": f"Give a reason of 1 to {MAX_REASON} characters."}
+        app_id = tool_input["application_sys_id"]
+        if app_id in asked:
+            return 429, repeat
+        status, held = api.entitlements(user, app_id)
+        if status != 200:
+            return status, held
+        if held["has_access"]:
+            return 409, {"error": "already_has_access", "detail": "Nothing was submitted."}
+        asked.add(app_id)
         question = (
             f"Submit an access request for {persona['name']} to {app['application']} "
-            f"(GxP: {app['gxp_classification']})? Reason: {tool_input['justification']}"
+            f"(GxP: {app['gxp_classification']})? Reason: {reason}"
         )
         if not confirm(question):
             return 403, {"error": "declined_by_user", "detail": "The employee did not confirm. Nothing was submitted."}
-        return api.access_request(
-            user, tool_input["application_sys_id"], tool_input["justification"], CONFIRMED_BY[api.run_type]
-        )
+        return api.access_request(user, app_id, reason, CONFIRMED_BY[api.run_type])
     if name == "unlock_account":
+        if name in asked:
+            return 429, repeat
+        asked.add(name)
         # A denied push still goes to the platform: it refuses the unlock and records the attempt.
         approved = mfa_push(f"MFA push to {persona['name']}: approve sign-in to unlock your account?")
         return api.unlock(user, MFA_APPROVED if approved else MFA_DENIED)
@@ -167,6 +194,7 @@ def run(
     extended in place, so the caller can keep the conversation going on the next turn.
     on_response sees every model response (the eval records usage and the served model from it).
     """
+    asked: set = set()  # one MFA push and one confirmation per application until the employee writes again
     for _ in range(max_turns):
         response = call_model(client, persona, messages, model)
         if on_response:
@@ -186,7 +214,7 @@ def run(
         for block in response.content:
             if block.type != "tool_use":
                 continue
-            status, body = execute_tool(api, persona, block.name, block.input, confirm, mfa_push)
+            status, body = execute_tool(api, persona, block.name, block.input, confirm, mfa_push, asked)
             log(f"[tool]   {block.name}({json.dumps(block.input)}) -> {status} {json.dumps(body)[:200]}")
             results.append(
                 {
