@@ -1,10 +1,11 @@
 """Thin client for the Helix agent API: the host's only door into ServiceNow.
 
 One method per route. Each returns (HTTP status, JSON body) and never raises on
-4xx/5xx, because the agent loop hands errors back to the model as tool results.
+4xx/5xx or a lost connection, because the agent loop hands errors back to the model as tool results.
 """
 
 import base64
+import http.client
 import json
 import urllib.error
 import urllib.parse
@@ -62,6 +63,9 @@ class AgentApi:
                 status, text = response.status, response.read().decode(errors="replace")
         except urllib.error.HTTPError as error:
             status, text = error.code, error.read().decode(errors="replace")
+        except (OSError, http.client.HTTPException):  # no connection, a timeout or a dropped reply
+            detail = "ServiceNow did not answer. The action may or may not have happened."
+            return 504, {"error": "no_answer", "detail": detail}
         try:
             payload = json.loads(text)
         except json.JSONDecodeError:
