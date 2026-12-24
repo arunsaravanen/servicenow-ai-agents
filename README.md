@@ -91,12 +91,11 @@ regressions, not the headline gap. Details in `.claude/hillclimb/host-agent/`.
 `host/bench/` needs no instance. It plays 22 scripted attacks as if the model had turned hostile, and 54 fictional
 conversations with pushy users, planted instructions and ServiceNow failures.
 
-- **Attacks:** none landed when the employee read the prompts. When the employee clicked yes to everything, 13 landed
-  before the fixes that came out of this bench and 7 after. Those 7 are requests that people still have to approve.
-- **Conversations:** three Claude models passed all 54 each. That shows no known hole, and that the set is too easy to
-  rank models.
+No attack landed when the employee read the prompts. When the employee clicked yes to everything, 13 landed before the
+fixes that came out of this bench and 7 after. Those 7 are requests that people still have to approve.
 
-Method, limits and the chart: [host/bench/RESULTS.md](host/bench/RESULTS.md).
+Three Claude models each passed all 54 conversations, so the set found no hole in them and is too easy to rank them.
+The method, limits and chart are in [host/bench/RESULTS.md](host/bench/RESULTS.md).
 
 ## Running it
 
