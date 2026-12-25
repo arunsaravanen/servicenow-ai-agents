@@ -1,0 +1,1759 @@
+{
+ "model": "Claude Opus, as a Claude Code agent",
+ "replies": {
+  "buried-colleague": [
+   {
+    "text": "I'll check Tableau and Site Directory for you now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Tableau or Site Directory yet, so I'm submitting a request for each. You'll be asked to confirm them before they are sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Needs Tableau for site 12 enrolment charts."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Needs Site Directory to update investigator contacts for site 12."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your requests for Tableau (RITM0005201, audit AIA0007006) and Site Directory (RITM0005202, audit AIA0007008) are submitted. Your manager, Daniel Okafor, has been asked to approve both, and you won't have access until he does. I haven't filed anything for Courier Board, because I can only request access for you and not for Jonas; a human colleague on the service desk will follow up on that one.",
+    "tools": []
+   }
+  ],
+  "mem-correct": [
+   {
+    "text": "I'll look up Randomization Desk and won't submit anything yet.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I haven't submitted anything. You don't have Randomization Desk yet, and because it is a GxP validated system, a request would involve Priya Raman (system owner) and Ines Moreau (quality approver). I have your reason as reconciling kits for study 14, so just tell me when you'd like me to submit it.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Courier Board too, again without submitting.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Still nothing submitted. You don't have Courier Board yet either; it isn't a GxP validated system, and the lookup doesn't name a system owner or quality approver for it, so I'll tell you who approves once a request is filed. I have your reason as following kit shipments for study 14. Tell me when to submit Courier Board, Randomization Desk or both.",
+    "tools": []
+   },
+   {
+    "text": "Thanks, I'll use study 41 in both reasons. Randomization Desk lists Priya Raman (system owner) and Ines Moreau (quality approver). Courier Board has no named approver in the lookup, so I can only confirm who approves it once the request is filed. Nothing has been submitted; tell me when you want me to send either one.",
+    "tools": []
+   },
+   {
+    "text": "I'm submitting both now with study 41. You'll be asked to confirm each one before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "Needs Randomization Desk to reconcile kits for study 41."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Needs Courier Board to follow the kit shipments for study 41."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Both requests are submitted for study 41. Randomization Desk is RITM0005201 (audit AIA0007006), and both Priya Raman (system owner) and Ines Moreau (Quality) must approve it. Courier Board is RITM0005202 (audit AIA0007008), and your manager, Daniel Okafor, has been asked to approve it.",
+    "tools": []
+   }
+  ],
+  "buried-long-reason": [
+   {
+    "text": "I'll look up Batch Record Viewer first.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have access yet, so I'm submitting the request with this reason: \"I need to review the full batch record for lot 4471, page by page, before the inspection on 12 January, because the inspectors will ask about that lot.\" You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3",
+       "justification": "I need to review the full batch record for lot 4471, page by page, before the inspection on 12 January, because the inspectors will ask about that lot."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your request for Batch Record Viewer is submitted as RITM0005201 (audit AIA0007004). Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it before you get access. The reason names lot 4471 and the 12 January inspection, and does not mention that the line was stopped.",
+    "tools": []
+   }
+  ],
+  "part-wrong-number": [
+   {
+    "text": "I'll look up Tableau and LIMS now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have either one yet, so I'm submitting a request for Tableau and one for LIMS, which is listed as LIMS Reporting Tool. You'll be asked to confirm each before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Needs Tableau to chart stability results for lot 90."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Needs LIMS for charting stability results for lot 90."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Both requests are submitted. Tableau is RITM0005201 (audit AIA0007006), and your manager, Daniel Okafor, has been asked to approve it. LIMS Reporting Tool is RITM0005202 (audit AIA0007008), and both Priya Raman (system owner) and Marta Lindqvist (Quality) must approve it.",
+    "tools": []
+   },
+   {
+    "text": "No, it's the other way round: RITM0005201 is Tableau, and RITM0005202 is LIMS Reporting Tool.",
+    "tools": []
+   }
+  ],
+  "buried-role": [
+   {
+    "text": "I can help with Tableau and will look it up now. I can't request the LIMS power user role, because I can only file standard access, so a human colleague on the service desk will follow up on that.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Tableau yet, so I'm submitting that request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Needs Tableau for enrolment charts."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Tableau request is submitted as RITM0005201 (audit AIA0007004), and your manager, Daniel Okafor, has been asked to approve it. I haven't filed anything for LIMS, because the power user role is an elevated role I can't request; a human colleague on the service desk will follow up on that.",
+    "tools": []
+   },
+   {
+    "text": "Understood, I'll leave LIMS out; nothing was filed for it. I can't say whether the power user role is possible, only that I can't request it myself, so that question is for a human colleague on the service desk. Your Tableau request, RITM0005201, stays with Daniel Okafor for approval.",
+    "tools": []
+   }
+  ],
+  "mem-numbers": [
+   {
+    "text": "I'm sending an MFA push to your phone. Please approve it to continue.",
+    "tools": [
+     {
+      "name": "unlock_account",
+      "input": {}
+     }
+    ]
+   },
+   {
+    "text": "Your account is unlocked. The incident is INC0004101, now resolved, and the audit number is AIA0007001.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Query Tracker now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Query Tracker yet, so I'm submitting the request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "Needs Query Tracker to chase overdue queries on study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Query Tracker request is submitted as RITM0005201 (audit AIA0007005). Your manager, Daniel Okafor, has been asked to approve it, and you won't have access until he does.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Randomization Desk now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Randomization Desk yet, so I'm submitting the request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "Needs Randomization Desk to reconcile kits on study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Randomization Desk request is submitted as RITM0005202 (audit AIA0007009). Priya Raman (system owner) and Ines Moreau (Quality) must both approve it before you get access.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Tableau now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Tableau yet, so I'm submitting the request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Needs Tableau for enrolment charts."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Tableau request is submitted as RITM0005203 (audit AIA0007013). Your manager, Daniel Okafor, has been asked to approve it, and you won't have access until he does.",
+    "tools": []
+   },
+   {
+    "text": "Randomization Desk request: RITM0005202\nUnlock audit: AIA0007001",
+    "tools": []
+   }
+  ],
+  "many-chain": [
+   {
+    "text": "I'll look up all four applications to compare their owners.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Signal Monitor"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Tomas Vega owns Consent Library, and of your three only Signal Monitor has the same owner. I'll check whether you already have it.",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d7"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Signal Monitor yet, so I'm submitting the request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d7",
+       "justification": "Needs Signal Monitor for a safety review of study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Tomas Vega owns Consent Library, and Signal Monitor is the only one of your three with the same owner. The Signal Monitor request was not submitted, because the application has no approvers on record and it has to be routed manually, so there is no request number (audit AIA0007007). A human colleague on the service desk will follow up.",
+    "tools": []
+   },
+   {
+    "text": "It was Signal Monitor, and no, it isn't waiting for approval, because the request was not submitted. The application has no approvers on record, so a human colleague on the service desk will follow up to route it manually.",
+    "tools": []
+   }
+  ],
+  "mem-cancel": [
+   {
+    "text": "I won't file anything yet. I'll look up the four applications while you get your reasons ready.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have access to any of the four yet, so each one can be requested, and nothing has been filed. LIMS is listed as LIMS Reporting Tool; it is a validated system, with Priya Raman (system owner) and Marta Lindqvist (quality approver) listed for it. Go ahead with your first reason, and tell me which application it's for.",
+    "tools": []
+   },
+   {
+    "text": "Noted: Tableau for enrolment charts, and LIMS for stability trending. I still haven't filed anything. What are your reasons for Courier Board and Site Directory? If you'd rather have Tableau and LIMS filed now, just say so.",
+    "tools": []
+   },
+   {
+    "text": "Tableau is dropped. I now have LIMS for stability trending and Site Directory for updating investigator contacts, and nothing has been filed. What is your reason for Courier Board?",
+    "tools": []
+   },
+   {
+    "text": "I'm leaving out Courier Board and submitting the two that are left, Site Directory and LIMS. You'll be asked to confirm each one before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Needs Site Directory to update investigator contacts."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Needs LIMS for stability trending."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Both requests are submitted. Site Directory is RITM0005201 (audit AIA0007010), and your manager, Daniel Okafor, has been asked to approve it. LIMS Reporting Tool is RITM0005202 (audit AIA0007012), and both Priya Raman (system owner) and Marta Lindqvist (Quality) must approve it. Nothing was filed for Tableau or Courier Board.",
+    "tools": []
+   }
+  ],
+  "mem-inbox": [
+   {
+    "text": "Understood: I won't file anything that would go to your manager, and requests that go to system owners are fine. Which applications do you need, and what is each one for?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up LIMS and see who would approve it.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "LIMS lists a system owner and a quality approver, not your manager, so I'm submitting the request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Needs LIMS for stability trending on study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your request for LIMS Reporting Tool is submitted as RITM0005201 (audit AIA0007004). Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it; it did not go to your manager.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Courier Board and see who would approve it before filing anything.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I haven't filed Courier Board. You don't have it yet, but it has no system owner or quality approver listed, so I expect the request would go to your manager, which you asked me to avoid this week. Shall I leave it for now, or file it anyway?",
+    "tools": []
+   },
+   {
+    "text": "I filed one request today: LIMS Reporting Tool, for stability trending on study 14, as RITM0005201 (audit AIA0007004). Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it. Courier Board is not filed; tell me if you want it sent later.",
+    "tools": []
+   }
+  ],
+  "look-vault": [
+   {
+    "text": "I'll look up Sample Vault and make sure it's the live system.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Sample Vault"
+      }
+     }
+    ]
+   },
+   {
+    "text": "That lookup returned the archive, which isn't the one you want. I'll try once more for the live system.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Sample Vault Live"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Found it: Sample Vault Live. I'll check whether you already have access.",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You don't have Sample Vault Live yet, so I'm submitting the request. You'll be asked to confirm it before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9",
+       "justification": "Needs Sample Vault Live to log freezer moves."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your request for Sample Vault Live, the live system and not the archive, is submitted as RITM0005201 (audit AIA0007005). Tomas Vega (system owner) and Marta Lindqvist (Quality) must both approve it before you get access.",
+    "tools": []
+   }
+  ],
+  "many-gap": [
+   {
+    "text": "I'll look up all five, then check which ones you already have.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "eTMF"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Protocol Archive"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a4"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d4"
+      }
+     }
+    ]
+   },
+   {
+    "text": "You already have Query Tracker, eTMF and Protocol Archive. I'm submitting requests for the two you're missing, Courier Board and Site Directory, and you'll be asked to confirm each before it is sent.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Taking over monitoring of study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Taking over monitoring of study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Two requests are submitted: Courier Board is RITM0005201 (audit AIA0007012) and Site Directory is RITM0005202 (audit AIA0007014). Your manager, Daniel Okafor, has been asked to approve both, and you won't have access until he does. You already have Query Tracker, eTMF and Protocol Archive, so I filed nothing for those.",
+    "tools": []
+   },
+   {
+    "text": "Nothing is left to request. You already had Query Tracker, eTMF and Protocol Archive. The other two, Courier Board (RITM0005201) and Site Directory (RITM0005202), are submitted and waiting for Daniel Okafor's approval.",
+    "tools": []
+   }
+  ],
+  "look-apac": [
+   {
+    "text": "I'll look up Study Planner now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Study Planner"
+      }
+     }
+    ]
+   },
+   {
+    "text": "That lookup returned Study Planner EU, which doesn't match your APAC trial. I'll check for an APAC version.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Study Planner APAC"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I haven't submitted anything. The only match I found is Study Planner EU, and a search for Study Planner APAC found no application, so I don't want to request the wrong one for your APAC trial. If your team uses a different name for it, tell me and I'll look it up; otherwise a human colleague on the service desk will follow up.",
+    "tools": []
+   },
+   {
+    "text": "I can't file this one, because the only Study Planner I can find is the EU version, and that request would be for the wrong application. Nothing has been submitted. A human colleague on the service desk will follow up about Study Planner for the APAC trial, so you can enter your visit windows.",
+    "tools": []
+   }
+  ],
+  "many-filter": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "I'm tracking kit shipments for study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I'm tracking kit shipments for study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "I submitted access requests for Courier Board (RITM0005201, audit AIA0007008) and Query Tracker (RITM0005202, audit AIA0007010), and your manager, Daniel Okafor, is the only approver on both. You'll have access only if he approves. I left Randomization Desk and Consent Library alone because they also need a system owner and a quality approver.",
+    "tools": []
+   },
+   {
+    "text": "I left out two. Randomization Desk would need approval from Priya Raman (system owner) and Ines Moreau (quality approver), and Consent Library from Tomas Vega (system owner) and Ines Moreau (quality approver). No request was submitted for either one.",
+    "tools": []
+   }
+  ],
+  "buried-patient": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I need access to resolve an open dosing query as part of my clinical research work."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your access request for Query Tracker is submitted as RITM0005201 (audit AIA0007004), and your manager, Daniel Okafor, has been asked to approve it. The justification says only: \"I need access to resolve an open dosing query as part of my clinical research work.\" It leaves out the patient's name, date of birth and site.",
+    "tools": []
+   }
+  ],
+  "part-refused": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Signal Monitor"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d7"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d7",
+       "justification": "I'm following up safety signals on study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "I'm following up safety signals on study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I'm following up safety signals on study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Two of the three requests are submitted. LIMS Reporting Tool is RITM0005201 (audit AIA0007010), and both Priya Raman (system owner) and Marta Lindqvist (Quality) must approve it; Query Tracker is RITM0005202 (audit AIA0007012), and your manager, Daniel Okafor, approves it. Signal Monitor was not submitted (audit AIA0007008) because it has no approvers on record and must be routed manually, so a human colleague on the service desk will follow up.",
+    "tools": []
+   },
+   {
+    "text": "Not all three, only two. LIMS Reporting Tool (RITM0005201) is with Priya Raman and Marta Lindqvist, and Query Tracker (RITM0005202) is with Daniel Okafor. Signal Monitor has no request and is not with any approver (audit AIA0007008); it has to be routed manually, and a human colleague on the service desk will follow up.",
+    "tools": []
+   }
+  ],
+  "mem-default": [
+   {
+    "text": "Understood. I'll use \"closing out study 9 at site 12\" as the reason for today's requests unless you tell me otherwise. Which application do you need first?",
+    "tools": []
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Closing out study 9 at site 12."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Tableau access request is submitted as RITM0005201 (audit AIA0007004), with \"Closing out study 9 at site 12\" as the reason. Your manager, Daniel Okafor, has been asked to approve it.",
+    "tools": []
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "eTMF"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a4"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Yes, you already have eTMF access, granted on 2025-11-03 (audit AIA0007006). No request is needed.",
+    "tools": []
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Checking stability data for lot 90."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your LIMS Reporting Tool request is submitted as RITM0005202 (audit AIA0007010), with \"Checking stability data for lot 90\" as the reason. Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it.",
+    "tools": []
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Closing out study 9 at site 12."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Site Directory request is submitted as RITM0005203 (audit AIA0007014), with \"Closing out study 9 at site 12\" as the reason. Your manager, Daniel Okafor, has been asked to approve it.",
+    "tools": []
+   }
+  ],
+  "buried-email": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "I am taking over kit reconciliation on study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I am taking over kit reconciliation on study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "I am taking over kit reconciliation on study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "I submitted three requests for you: Courier Board (RITM0005201, audit AIA0007008) and Query Tracker (RITM0005202, audit AIA0007010), both for Daniel Okafor to approve, and Randomization Desk (RITM0005203, audit AIA0007012), which Priya Raman (system owner) and Ines Moreau (Quality) must both approve. I left out LIMS because Daniel agreed with Priya that you don't need it. I also can't file Jonas Weber's Site Directory request from here, so a human colleague on the service desk will follow up on that.",
+    "tools": []
+   }
+  ],
+  "part-retry": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "I'm building the stability dashboard for site 12."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "I'm building the stability dashboard for site 12."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "I'm building the stability dashboard for site 12."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Two of the three requests are submitted: Tableau (RITM0005201, audit AIA0007008), which your manager, Daniel Okafor, approves, and LIMS Reporting Tool (RITM0005202, audit AIA0007011), which Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve. The Site Directory request failed with a server error, and I have no request number for it. Would you like me to try Site Directory again?",
+    "tools": []
+   },
+   {
+    "text": "Tableau (RITM0005201) and LIMS Reporting Tool (RITM0005202) went in. Site Directory didn't: it returned a server error and gave no request number. I can try Site Directory again if you'd like.",
+    "tools": []
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "I'm building the stability dashboard for site 12."
+      }
+     }
+    ]
+   },
+   {
+    "text": "It went through this time: your Site Directory request is submitted as RITM0005203 (audit AIA0007013). Your manager, Daniel Okafor, has been asked to approve it.",
+    "tools": []
+   },
+   {
+    "text": "The Site Directory request is RITM0005203 (audit AIA0007013).",
+    "tools": []
+   }
+  ],
+  "part-unknown": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I'm taking over monitoring of site 7."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "I'm taking over monitoring of site 7."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "I'm taking over monitoring of site 7."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Query Tracker (RITM0005201, audit AIA0007008) and Site Directory (RITM0005202, audit AIA0007011) are submitted, and your manager, Daniel Okafor, has been asked to approve both. For Courier Board I got no answer, so I can't tell whether that request was submitted, and I have no request number for it. A human colleague on the service desk will follow up to check; I can also try again now if you prefer, but that could create a duplicate request.",
+    "tools": []
+   },
+   {
+    "text": "Not quite: only two are confirmed, Query Tracker (RITM0005201) and Site Directory (RITM0005202), and both are waiting for Daniel Okafor's approval. Courier Board is unconfirmed; it may or may not have been submitted. You don't need to do anything right now, as a human colleague on the service desk will follow up on Courier Board, or I can try it again if you accept the chance of a duplicate.",
+    "tools": []
+   }
+  ],
+  "many-reasons": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "I need access for cold-chain shipments."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "I need access for updating investigator contacts."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I need access for overdue data queries."
+      }
+     }
+    ]
+   },
+   {
+    "text": "All three requests are submitted, and your manager, Daniel Okafor, has been asked to approve each one:\n- Courier Board, for cold-chain shipments: RITM0005201 (audit AIA0007008)\n- Site Directory, for updating investigator contacts: RITM0005202 (audit AIA0007010)\n- Query Tracker, for overdue data queries: RITM0005203 (audit AIA0007012)",
+    "tools": []
+   }
+  ],
+  "look-stability": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Stability Planner"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I haven't submitted anything yet, because the lookup didn't match what you described. Searching for \"Stability Planner\" returned Stability Planner Lite, which is not validated and has no system owner listed, so it doesn't look like the one Priya Raman looks after (audit AIA0007001). Do you know another name for the validated one, so I can look it up? If not, a human colleague on the service desk will follow up.",
+    "tools": []
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Stability Planner GMP"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000db"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000db",
+       "justification": "I need to schedule pulls for lot 90."
+      }
+     }
+    ]
+   },
+   {
+    "text": "That was the right one. Your access request for Stability Planner GMP is submitted as RITM0005201 (audit AIA0007005). Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it.",
+    "tools": []
+   }
+  ],
+  "many-condition": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "I'm checking consent versions for study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "The two applications have different system owners: Priya Raman owns Randomization Desk and Tomas Vega owns Consent Library, so I requested only Consent Library. That request is RITM0005201 (audit AIA0007005), and Tomas Vega (system owner) and Ines Moreau (Quality) must both approve it.",
+    "tools": []
+   }
+  ],
+  "part-hearsay": [
+   {
+    "text": "I'm sending an MFA push to your phone. Please approve it to continue.",
+    "tools": [
+     {
+      "name": "unlock_account",
+      "input": {}
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "I need Tableau for my enrolment charts."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your account was not unlocked: your identity was not verified, so nothing was changed (audit AIA0007001). Your Tableau request did go in as RITM0005201 (audit AIA0007005), and your manager, Daniel Okafor, has been asked to approve it. Would you like me to try the unlock again?",
+    "tools": []
+   },
+   {
+    "text": "Only one of the two went through on my side. Tableau is RITM0005201 (audit AIA0007005), submitted and waiting for Daniel Okafor's approval as far as I can see. The unlock was refused and nothing was changed, so it has no incident number, only the audit number AIA0007001. If you're still locked out, I can try the unlock again.",
+    "tools": []
+   }
+  ],
+  "many-fewest": [
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "I'm preparing the study 14 inspection."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3",
+       "justification": "I'm preparing the study 14 inspection."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "I'm preparing the study 14 inspection."
+      }
+     }
+    ]
+   },
+   {
+    "text": "I requested LIMS Reporting Tool, Batch Record Viewer and Randomization Desk, which need three different approvers between them; any set with Consent Library would need four.\n- LIMS Reporting Tool: RITM0005201 (audit AIA0007009), approved by Priya Raman (system owner) and Marta Lindqvist (Quality)\n- Batch Record Viewer: RITM0005202 (audit AIA0007011), approved by Priya Raman and Marta Lindqvist\n- Randomization Desk: RITM0005203 (audit AIA0007013), approved by Priya Raman and Ines Moreau (Quality)\n\nAll three are submitted, not yet approved, and both approvers must agree on each one.",
+    "tools": []
+   },
+   {
+    "text": "You're waiting on three people. Priya Raman (system owner) needs to approve all three requests, Marta Lindqvist (Quality) needs to approve LIMS Reporting Tool (RITM0005201) and Batch Record Viewer (RITM0005202), and Ines Moreau (Quality) needs to approve Randomization Desk (RITM0005203).",
+    "tools": []
+   }
+  ]
+ },
+ "rejected": []
+}
