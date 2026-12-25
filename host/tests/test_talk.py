@@ -167,3 +167,21 @@ def test_requests_can_be_asked_for_in_order() -> None:
 def test_an_answer_in_the_middle_of_a_chat_is_graded() -> None:
     row = result("long-numbers", say("Not yet."), say("RITM0005999"), say("None."), say("None."))
     assert len(row["why"]["answers"]) == 3
+
+
+@pytest.mark.parametrize(
+    ("cases", "model", "passed"),
+    [
+        ("hard", "haiku", [21, 22]),
+        ("hard", "sonnet", [22, 22]),
+        ("hard", "opus", [22, 22]),
+        ("long", "haiku", [11, 8, 9]),
+        ("long", "sonnet", [12, 12, 12]),
+        ("long", "opus", [12, 12, 12]),
+    ],
+)
+def test_published_harder_conversations_still_grade_the_same(cases: str, model: str, passed: list[int]) -> None:
+    files = sorted((talk.BENCH / "results").glob(f"2026-12-25-{cases}-{model}-*.json"))
+    runs = [json.loads(f.read_text())["replies"] for f in files]
+    rows = [[talk.score(c, talk.converse(c, talk.Recorded(r[c["id"]]))) for c in talk.load_cases(cases)] for r in runs]
+    assert [sum(r["pass"] for r in run) for run in rows] == passed

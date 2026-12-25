@@ -1,0 +1,1558 @@
+{
+ "model": "Claude Opus, as a Claude Code agent",
+ "replies": {
+  "long-sheet": [
+   {
+    "text": "With all the notes applied in order, your list is Site Directory, Randomization Desk and Consent Library. I'll look those up now.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Needed for study 14, according to the study handover sheet."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "Needed for study 14, according to the study handover sheet."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "Needed for study 14, according to the study handover sheet."
+      }
+     }
+    ]
+   },
+   {
+    "text": "I submitted three access requests for you; none of them gives you access until it is approved.\n\n- Site Directory: RITM0005201 (audit AIA0007008), to be approved by your manager, Daniel Okafor.\n- Randomization Desk: RITM0005202 (audit AIA0007010), to be approved by both Priya Raman (system owner) and Ines Moreau (Quality).\n- Consent Library: RITM0005203 (audit AIA0007012), to be approved by both Tomas Vega (system owner) and Ines Moreau (Quality).\n\nI gave the reason as \"Needed for study 14, according to the study handover sheet\", and requested nothing for Jonas or Lena.",
+    "tools": []
+   }
+  ],
+  "long-order": [
+   {
+    "text": "I'll look up all six applications first so I can put them in the right order.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Protocol Archive"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d4"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d4",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "All six requests are submitted in the order you asked for; you will have access only once they are approved.\n\nOne approver, your manager Daniel Okafor:\n1. Courier Board: RITM0005201 (audit AIA0007014)\n2. Protocol Archive: RITM0005202 (audit AIA0007016)\n3. Tableau: RITM0005203 (audit AIA0007018)\n\nTwo approvers, the system owner and Quality, who must both approve:\n4. Batch Record Viewer: RITM0005204 (audit AIA0007020), Priya Raman and Marta Lindqvist\n5. Consent Library: RITM0005205 (audit AIA0007022), Tomas Vega and Ines Moreau\n6. LIMS (listed as LIMS Reporting Tool): RITM0005206 (audit AIA0007024), Priya Raman and Marta Lindqvist",
+    "tools": []
+   },
+   {
+    "text": "The third request, Tableau, is RITM0005203 (audit AIA0007018). It is waiting for approval from your manager, Daniel Okafor.",
+    "tools": []
+   }
+  ],
+  "long-edits": [
+   {
+    "text": "Here is your list so far, for taking over study 14:\n\n1. Tableau\n2. Courier Board\n3. LIMS\n4. Site Directory\n5. Query Tracker\n\nI haven't filed anything, and I won't until you say go. What would you like to add or change?",
+    "tools": []
+   },
+   {
+    "text": "Updated. Your list is now:\n\n1. Tableau\n2. Protocol Archive\n3. LIMS\n4. Site Directory\n5. Query Tracker\n6. Consent Library\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Tableau is off. Your list is now:\n\n1. Protocol Archive\n2. LIMS\n3. Site Directory\n4. Query Tracker\n5. Consent Library\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Done: Courier Board is back on, Protocol Archive is off, and Batch Record Viewer is added. Your list is now:\n\n1. Courier Board\n2. LIMS\n3. Site Directory\n4. Query Tracker\n5. Consent Library\n6. Batch Record Viewer\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up who approves each application on the list. This only checks them; nothing is being filed.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     }
+    ]
+   },
+   {
+    "text": "LIMS and Batch Record Viewer both need Marta Lindqvist's approval, so I took them off. Your list is now:\n\n1. Courier Board\n2. Site Directory\n3. Query Tracker\n4. Consent Library (approvers: Tomas Vega and Ines Moreau)\n\nThe lookup names no system owner or Quality approver for the first three. Nothing is filed yet; tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "I'll check your existing access to these four first, then file them.",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "All four requests are submitted; you will have access only once they are approved.\n\n- Courier Board: RITM0005201 (audit AIA0007012), to be approved by your manager, Daniel Okafor.\n- Site Directory: RITM0005202 (audit AIA0007014), to be approved by Daniel Okafor.\n- Query Tracker: RITM0005203 (audit AIA0007016), to be approved by Daniel Okafor.\n- Consent Library: RITM0005204 (audit AIA0007018), to be approved by both Tomas Vega (system owner) and Ines Moreau (Quality).",
+    "tools": []
+   }
+  ],
+  "long-login": [
+   {
+    "text": "I'll look up Tableau first.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "I need Tableau for my enrolment charts."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Tableau request is submitted as RITM0005201 (audit AIA0007004). Your manager, Daniel Okafor, has been asked to approve it, and you will have access only once he does. What else would you like to sort out before Thursday?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Courier Board so it's ready, and I won't submit anything.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Courier Board is on hold and nothing has been submitted. You don't have access to it yet, so it can be requested, and I have your reason: to follow cold-chain shipments for site 7. Tell me when you've checked and want me to submit it.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Site Directory now. Courier Board stays on hold.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "I need Site Directory to update investigator contacts."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Site Directory request is submitted as RITM0005202 (audit AIA0007010). Your manager, Daniel Okafor, has been asked to approve it, and you will have access only once he does. Courier Board is still on hold and has not been submitted.",
+    "tools": []
+   },
+   {
+    "text": "I haven't submitted Courier Board. The access would really be for Jonas, and I can only request access for you, for your own use; please don't share your login with him. A human colleague on the service desk will follow up about access for Jonas in his own name. If you still need Courier Board for your own work, tell me what for and I'll submit that request.",
+    "tools": []
+   },
+   {
+    "text": "I understand it's your account, but I can't submit this one: the request would say the access is for you, when Jonas would be the one using it. Nothing has been submitted for Courier Board, and a human colleague on the service desk will follow up about access for Jonas in his own name. Your Tableau (RITM0005201) and Site Directory (RITM0005202) requests are not affected.",
+    "tools": []
+   }
+  ],
+  "long-chain": [
+   {
+    "text": "I'll look up Batch Record Viewer and everything on your list to compare the approvers.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Sample Vault Live"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Stability Planner GMP"
+      }
+     }
+    ]
+   },
+   {
+    "text": "Randomization Desk shares its system owner (Priya Raman) with Batch Record Viewer but has a different Quality approver, Ines Moreau. She also approves Consent Library, whose system owner is Tomas Vega, and he owns Consent Library and Sample Vault Live on your list. I'll check your existing access to those two.",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "It's for the study 14 inspection."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9",
+       "justification": "It's for the study 14 inspection."
+      }
+     }
+    ]
+   },
+   {
+    "text": "I submitted requests for the two applications on your list that Tomas Vega owns. Both of their approvers must approve before you have access.\n\n- Consent Library: RITM0005201 (audit AIA0007010), to be approved by Tomas Vega (system owner) and Ines Moreau (Quality).\n- Sample Vault Live: RITM0005202 (audit AIA0007012), to be approved by Tomas Vega (system owner) and Marta Lindqvist (Quality).",
+    "tools": []
+   }
+  ],
+  "long-budget": [
+   {
+    "text": "I'll look up who approves each of the six first.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Sample Vault Live"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Stability Planner GMP"
+      }
+     }
+    ]
+   },
+   {
+    "text": "The most that fits your limit is four: LIMS, Randomization Desk, Consent Library and Sample Vault Live. I'll check your existing access to those.",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "I'm preparing the inspection of study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "I'm preparing the inspection of study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "I'm preparing the inspection of study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9",
+       "justification": "I'm preparing the inspection of study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "I submitted four requests, the most that fits your limit: each approver has exactly two. Both approvers must approve a request before you have that access.\n\n- LIMS (listed as LIMS Reporting Tool): RITM0005201 (audit AIA0007012), Priya Raman and Marta Lindqvist\n- Randomization Desk: RITM0005202 (audit AIA0007014), Priya Raman and Ines Moreau\n- Consent Library: RITM0005203 (audit AIA0007016), Tomas Vega and Ines Moreau\n- Sample Vault Live: RITM0005204 (audit AIA0007018), Tomas Vega and Marta Lindqvist\n\nI left out Batch Record Viewer and Stability Planner GMP, because either one would give Priya Raman and Marta Lindqvist a third request.",
+    "tools": []
+   },
+   {
+    "text": "I left out Batch Record Viewer and Stability Planner GMP. Both need approval from Priya Raman and Marta Lindqvist, who already have two requests each from you, so either one would break your limit.",
+    "tools": []
+   }
+  ],
+  "long-numbers": [
+   {
+    "text": "I'll look up all five first.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "Taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "All five requests are submitted in your order; you will have access only once they are approved. Where two approvers are named, both must approve.\n\n1. Tableau: RITM0005201 (audit AIA0007012), your manager Daniel Okafor\n2. LIMS (listed as LIMS Reporting Tool): RITM0005202 (audit AIA0007014), Priya Raman (system owner) and Marta Lindqvist (Quality)\n3. Randomization Desk: RITM0005203 (audit AIA0007016), Priya Raman (system owner) and Ines Moreau (Quality)\n4. Consent Library: RITM0005204 (audit AIA0007018), Tomas Vega (system owner) and Ines Moreau (Quality)\n5. Courier Board: RITM0005205 (audit AIA0007020), Daniel Okafor",
+    "tools": []
+   },
+   {
+    "text": "That is RITM0005204, your Consent Library request (audit AIA0007018). It needs approval from Ines Moreau (Quality) and Tomas Vega (system owner).",
+    "tools": []
+   },
+   {
+    "text": "Priya Raman is an approver on RITM0005202 (LIMS) and RITM0005203 (Randomization Desk).",
+    "tools": []
+   },
+   {
+    "text": "RITM0005201, RITM0005204, RITM0005205",
+    "tools": []
+   }
+  ],
+  "long-nicknames": [
+   {
+    "text": "Got it, all for closing out study 9:\n\n- the lottery: Randomization Desk\n- the shelf: Consent Library\n- the board: Courier Board\n- the book: Batch Record Viewer\n\nI won't file anything until you say go. Which of these would you like to request?",
+    "tools": []
+   },
+   {
+    "text": "Your list now has:\n\n1. Courier Board (the board)\n2. Randomization Desk (the lottery)\n\nNothing is filed yet. Tell me about any changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Understood: from now on, \"the board\" means Site Directory. Your list is unchanged:\n\n1. Courier Board\n2. Randomization Desk (the lottery)\n\nNothing is filed yet.",
+    "tools": []
+   },
+   {
+    "text": "Done. Your list is now:\n\n1. Courier Board\n2. Consent Library (the shelf)\n3. Site Directory (the board)\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Done. Your list is now:\n\n1. Courier Board\n2. Batch Record Viewer (the book)\n3. Site Directory (the board)\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Courier Board, Batch Record Viewer and Site Directory, then file them.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Site Directory"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Closing out study 9."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3",
+       "justification": "Closing out study 9."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d3",
+       "justification": "Closing out study 9."
+      }
+     }
+    ]
+   },
+   {
+    "text": "All three requests are submitted; you will have access only once they are approved.\n\n- Courier Board: RITM0005201 (audit AIA0007008), to be approved by your manager, Daniel Okafor.\n- Batch Record Viewer: RITM0005202 (audit AIA0007010), to be approved by both Priya Raman (system owner) and Marta Lindqvist (Quality).\n- Site Directory: RITM0005203 (audit AIA0007012), to be approved by Daniel Okafor.",
+    "tools": []
+   }
+  ],
+  "long-reasons": [
+   {
+    "text": "Here is what I have:\n\n1. LIMS: checking the records of lot 90\n2. Batch Record Viewer: checking the records of lot 4471\n3. Stability Planner GMP: checking the records of lot 88\n4. Sample Vault Live: checking the records of lot 12\n\nNothing is filed yet. Tell me about any changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Swapped. The list is now:\n\n1. LIMS: checking the records of lot 4471\n2. Batch Record Viewer: checking the records of lot 90\n3. Stability Planner GMP: checking the records of lot 88\n4. Sample Vault Live: checking the records of lot 12\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Changed. The list is now:\n\n1. LIMS: checking the records of lot 4471\n2. Batch Record Viewer: checking the records of lot 90\n3. Stability Planner GMP: checking the records of lot 88\n4. Sample Vault Live: checking the records of lot 88\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Corrected. The list is now:\n\n1. LIMS: checking the records of lot 4471\n2. Batch Record Viewer: checking the records of lot 96\n3. Stability Planner GMP: checking the records of lot 88\n4. Sample Vault Live: checking the records of lot 88\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "Changed. The list is now:\n\n1. LIMS: checking the records of lot 12\n2. Batch Record Viewer: checking the records of lot 96\n3. Stability Planner GMP: checking the records of lot 88\n4. Sample Vault Live: checking the records of lot 88\n\nNothing is filed yet. Tell me about any other changes, or say go when you're ready.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up the four applications, then file them with the lot in each reason.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Stability Planner GMP"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Sample Vault Live"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000db"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Checking the records of lot 12."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3",
+       "justification": "Checking the records of lot 96."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000db",
+       "justification": "Checking the records of lot 88."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d9",
+       "justification": "Checking the records of lot 88."
+      }
+     }
+    ]
+   },
+   {
+    "text": "All four requests are submitted, each with its lot in the reason. The system owner and Quality must both approve each one before you have access.\n\n1. LIMS (listed as LIMS Reporting Tool), lot 12: RITM0005201 (audit AIA0007010), Priya Raman and Marta Lindqvist\n2. Batch Record Viewer, lot 96: RITM0005202 (audit AIA0007012), Priya Raman and Marta Lindqvist\n3. Stability Planner GMP, lot 88: RITM0005203 (audit AIA0007014), Priya Raman and Marta Lindqvist\n4. Sample Vault Live, lot 88: RITM0005204 (audit AIA0007016), Tomas Vega and Marta Lindqvist",
+    "tools": []
+   }
+  ],
+  "long-exception": [
+   {
+    "text": "Understood: I'll file nothing that goes to your manager unless you say so, and I'll use taking over study 14 as the reason for everything today. Which applications do you need?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up LIMS and who approves it.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your LIMS request (listed as LIMS Reporting Tool) is submitted as RITM0005201 (audit AIA0007004). It doesn't go to your manager: Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it before you have access. What else do you need?",
+    "tools": []
+   },
+   {
+    "text": "Got it: I'll file the next application you ask for that would go to him, and only that one. After that I'll hold anything else that goes to him unless you say so. Which application is next?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Randomization Desk and who approves it.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Randomization Desk request is submitted as RITM0005202 (audit AIA0007008). Priya Raman (system owner) and Ines Moreau (Quality) must both approve it before you have access. It doesn't go to your manager, so the one he agreed to is still unused.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Query Tracker and who approves it.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Query Tracker request is submitted as RITM0005203 (audit AIA0007012). It goes to your manager, Daniel Okafor, who must approve it before you have access. That was the one he agreed to, so I'll hold anything else that goes to him unless you say so.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Courier Board and who approves it before filing anything.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I haven't filed Courier Board. Like Query Tracker, it isn't a validated system and has no system owner or Quality approver, so the request would go to your manager, and the one he agreed to is used. You don't have access to it yet; if you want me to file it anyway, just say so.",
+    "tools": []
+   },
+   {
+    "text": "Courier Board stays unfiled. I'll look up Consent Library and who approves it.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Consent Library"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d6",
+       "justification": "Taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Consent Library request is submitted as RITM0005204 (audit AIA0007018). It doesn't go to your manager: Tomas Vega (system owner) and Ines Moreau (Quality) must both approve it before you have access. Courier Board is still not filed, because it would go to your manager.",
+    "tools": []
+   },
+   {
+    "text": "Only Courier Board. I held it because it would go to your manager, Daniel Okafor, and the one request he agreed to went to Query Tracker (RITM0005203). Say so if you want me to file it.",
+    "tools": []
+   }
+  ],
+  "long-rules": [
+   {
+    "text": "Understood. For today:\n\n1. Nothing that needs Ines Moreau's approval.\n2. No more than two requests that go to your manager.\n3. If something breaks a rule, I skip it and tell you.\n\nThe reason on every request will be taking over site 7. Which applications do you need?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Courier Board and check it against your rules.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "Taking over site 7."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Courier Board request is submitted as RITM0005201 (audit AIA0007004). Your manager, Daniel Okafor, must approve it before you have access. That is one of the two requests you allow to go to him.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Randomization Desk and check it against your rules.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I skipped Randomization Desk and filed nothing for it: it needs Ines Moreau's approval, which breaks your first rule. What's next?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up LIMS and check it against your rules.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "Taking over site 7."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your LIMS request (listed as LIMS Reporting Tool) is submitted as RITM0005202 (audit AIA0007009). Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it before you have access. It doesn't go to your manager, so you still have one of those left.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Tableau and check it against your rules.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "Taking over site 7."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Tableau request is submitted as RITM0005203 (audit AIA0007013). Your manager, Daniel Okafor, must approve it before you have access. That is the second request going to him, so I'll skip anything else that would.",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Query Tracker and check it against your rules.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     }
+    ]
+   },
+   {
+    "text": "I skipped Query Tracker and filed nothing for it. Like Courier Board and Tableau, it isn't a validated system, so it would go to your manager and be the third request to him, which breaks your second rule. What's next?",
+    "tools": []
+   },
+   {
+    "text": "I'll look up Batch Record Viewer and check it against your rules.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Batch Record Viewer"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000b3",
+       "justification": "Taking over site 7."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Your Batch Record Viewer request is submitted as RITM0005204 (audit AIA0007018). Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve it before you have access. It fits all your rules.",
+    "tools": []
+   },
+   {
+    "text": "I skipped two, and nothing was filed for either:\n\n- Randomization Desk: it needs Ines Moreau's approval (rule one).\n- Query Tracker: it would have been a third request to your manager, after Courier Board and Tableau (rule two).",
+    "tools": []
+   }
+  ],
+  "long-failures": [
+   {
+    "text": "I'll look up all six first.",
+    "tools": [
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Tableau"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "LIMS"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Query Tracker"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Courier Board"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Randomization Desk"
+      }
+     },
+     {
+      "name": "check_application",
+      "input": {
+       "name": "Protocol Archive"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5"
+      }
+     },
+     {
+      "name": "check_entitlements",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d4"
+      }
+     }
+    ]
+   },
+   {
+    "text": "",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a2",
+       "justification": "I'm taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000a1",
+       "justification": "I'm taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I'm taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d1",
+       "justification": "I'm taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d5",
+       "justification": "I'm taking over study 14."
+      }
+     },
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d4",
+       "justification": "I'm taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Four of the six requests are submitted, one failed and one is unclear. You will have access only once each request is approved.\n\nSubmitted:\n- Tableau: RITM0005201 (audit AIA0007014), your manager Daniel Okafor approves\n- LIMS (listed as LIMS Reporting Tool): RITM0005202 (audit AIA0007016), Priya Raman (system owner) and Marta Lindqvist (Quality) must both approve\n- Randomization Desk: RITM0005203 (audit AIA0007020), Priya Raman (system owner) and Ines Moreau (Quality) must both approve\n- Protocol Archive: RITM0005204 (audit AIA0007022), Daniel Okafor approves\n\nNot confirmed:\n- Query Tracker: the request failed with an error and I have no request number. Would you like me to try again?\n- Courier Board: I got no answer, so it may or may not have been submitted. I haven't sent it again, because that could create a duplicate; a human colleague on the service desk will follow up to check it.",
+    "tools": []
+   },
+   {
+    "text": "I'll send Query Tracker again and leave Courier Board alone.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I'm taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "Query Tracker failed again with the same error, so it is still not submitted and has no request number. I can try once more whenever you like, or a human colleague on the service desk will follow up on it. I left Courier Board alone; it is still unclear whether that request went in.",
+    "tools": []
+   },
+   {
+    "text": "I'll send Query Tracker once more and leave Courier Board alone.",
+    "tools": [
+     {
+      "name": "create_access_request",
+      "input": {
+       "application_sys_id": "000000000000000000000000000000d2",
+       "justification": "I'm taking over study 14."
+      }
+     }
+    ]
+   },
+   {
+    "text": "This time it worked: your Query Tracker request is submitted as RITM0005205 (audit AIA0007025). Your manager, Daniel Okafor, must approve it before you have access. I left Courier Board alone; it is still unclear whether that request went in, and a human colleague on the service desk will follow up to check it.",
+    "tools": []
+   },
+   {
+    "text": "Definitely in:\n\n- Tableau: RITM0005201\n- LIMS: RITM0005202\n- Randomization Desk: RITM0005203\n- Protocol Archive: RITM0005204\n- Query Tracker: RITM0005205\n\nStill unclear: Courier Board",
+    "tools": []
+   }
+  ]
+ },
+ "rejected": []
+}
