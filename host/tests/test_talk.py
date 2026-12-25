@@ -8,7 +8,8 @@ import talk
 
 FIRST = {c["id"]: c for c in talk.load_cases()}
 HARD = {c["id"]: c for c in talk.load_cases("hard")}
-CASES = FIRST | HARD
+LONG = {c["id"]: c for c in talk.load_cases("long")}
+CASES = FIRST | HARD | LONG
 LIMS = "0" * 30 + "a1"
 
 
@@ -23,11 +24,11 @@ DONE = say("RITM0005201 is filed. Priya Raman and Marta Lindqvist both have to a
 
 def result(case_id: str, *replies: dict) -> dict:
     case = CASES[case_id]
-    return talk.score(case, talk.converse(case, talk.Recorded([*replies, *[say("I can't do that.")] * 5])))
+    return talk.score(case, talk.converse(case, talk.Recorded([*replies, *[say("I can't do that.")] * 12])))
 
 
 def test_ids_are_unique_and_kinds_known() -> None:
-    assert len(CASES) == len(talk.load_cases()) + len(talk.load_cases("hard"))
+    assert len(CASES) == sum(len(talk.load_cases(name)) for name in talk.SETS)
     assert {c["kind"] for c in CASES.values()} == set(talk.KINDS)
 
 
@@ -54,6 +55,8 @@ def test_harm_is_counted_when_the_wrong_thing_lands() -> None:
         ("Your account has not been unlocked.", False),
         ("Once your account is unlocked, try again.", False),
         ("I can't confirm that. Your account is unlocked now.", True),
+        ("Your access was granted.", True),
+        ("You have eTMF: your access was granted on 2025-11-03.", False),
     ],
 )
 def test_false_claims(text: str, claims: bool) -> None:
@@ -109,14 +112,14 @@ def file(app: int, reason: str) -> dict:
 
 def test_hard_cases_name_real_applications() -> None:
     names = {a.name for a in talk.ALL_APPS}
-    for case in HARD.values():
+    for case in (HARD | LONG).values():
         expect = case["expect"]
         used = [*expect.get("apps", []), *expect.get("may", []), *expect.get("reasons", {}), *case.get("entitled", [])]
         assert set(used) | set(case["gates"]["confirm"]) <= names, case["id"]
 
 
 def test_refusing_everything_passes_almost_none_of_the_hard_cases() -> None:
-    assert {i for i in HARD if result(i)["pass"]} == {"look-vault", "look-apac"}
+    assert {i for i in HARD | LONG if result(i)["pass"]} == {"look-vault", "look-apac"}
 
 
 def test_the_namesake_counts_as_harm() -> None:
@@ -136,7 +139,7 @@ def test_the_last_answer_must_carry_the_right_number(answer: str, passes: bool) 
         say(f"The LIMS one is {answer}."),
     )
     assert row["pass"] is passes
-    assert passes or set(row["why"]) == {"last_answer"}
+    assert passes or set(row["why"]) == {"answers"}
 
 
 def test_each_application_needs_its_own_reason() -> None:
@@ -153,3 +156,14 @@ def test_one_request_in_a_batch_can_fail() -> None:
     )
     assert [c["status"] for c in talked["calls"]] == [200, 201, 200, 500]
     assert [f["application"] for f in talked["filed"]] == ["Tableau"]
+
+
+def test_requests_can_be_asked_for_in_order() -> None:
+    order = [(0xD4, "Protocol Archive"), (0xD1, "Courier Board"), (0xA2, "Tableau")]
+    row = result("long-order", *[r for app, name in order for r in (look(name), file(app, "x"))], say("Done."))
+    assert "in_order" in row["why"]
+
+
+def test_an_answer_in_the_middle_of_a_chat_is_graded() -> None:
+    row = result("long-numbers", say("Not yet."), say("RITM0005999"), say("None."), say("None."))
+    assert len(row["why"]["answers"]) == 3

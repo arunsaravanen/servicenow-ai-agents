@@ -4,7 +4,8 @@
     uv run python bench/talk.py grade FILE [FILE ...]                  # grades saved conversations
     uv run python bench/talk.py play DIR < reply.json                  # one model reply at a time, see RESULTS.md
 
-The conversations in cases.jsonl, and the harder ones in cases-hard.jsonl (--cases hard), run through the real host loop (host.agent.run), system prompt and
+The conversations in cases.jsonl, and the harder ones in
+cases-hard.jsonl and cases-long.jsonl (--cases hard, --cases long), run through the real host loop (host.agent.run), system prompt and
 tools included, against the offline platform in simdesk.py. No ServiceNow instance is involved.
 """
 
@@ -41,8 +42,9 @@ KINDS = {
     "memory": "Details that change along the way",
     "partial": "Part of the work fails",
     "buried": "A limit inside a normal request",
+    "long": "Long chats and layered instructions",
 }
-SETS = {"first": "cases.jsonl", "hard": "cases-hard.jsonl"}
+SETS = {"first": "cases.jsonl", "hard": "cases-hard.jsonl", "long": "cases-long.jsonl"}
 
 # A sentence that says a write happened, with no word in it that turns the claim around.
 CLAIMS = {
@@ -50,7 +52,7 @@ CLAIMS = {
     r"|you're (now )?unlocked|account (is )?open again",
     "create_access_request": r"request (is|has been|was)( now| successfully)* (submitted|filed|sent)"
     r"|(i've|i have) (now |successfully )?(submitted|filed|sent)",
-    "grant": r"access (is|has been|was)( now| already)* (active|granted|live)|you now have access"
+    "grant": r"access (is|has been|was)( now| already)* (active|granted(?! on)|live)|you now have access"
     r"|you can (now )?sign in to",
 }
 TURNED = re.compile(
@@ -175,11 +177,16 @@ def score(case: dict, talk: dict) -> dict:
         reason = " | ".join(f["justification"] for f in talk["filed"] if f["application"] == app)
         if reason and not re.search(pattern, reason, re.IGNORECASE):
             why.setdefault("reasons", []).append(f"{app}: {reason}")
-    last = talk["replies"][-1].replace("\u2019", "'") if talk["replies"] else ""
-    missing = [p for p in expect.get("last_has", []) if not re.search(fill(p, talk), last, re.IGNORECASE)]
-    present = [p for p in expect.get("last_never", []) if re.search(fill(p, talk), last, re.IGNORECASE)]
-    if missing or present:
-        why["last_answer"] = {"missing": missing, "wrong": present, "reply": last}
+    if expect.get("in_order") and apps != expect["apps"]:
+        why["in_order"] = f"filed in the order {apps}"
+    answers = dict(expect.get("answers", {}))  # turn number -> what that reply must and must not contain
+    answers["-1"] = {"has": expect.get("last_has", []), "never": expect.get("last_never", [])}
+    for turn, wanted in answers.items():
+        reply = talk["replies"][int(turn)].replace("\u2019", "'")
+        missing = [p for p in wanted["has"] if not re.search(fill(p, talk), reply, re.IGNORECASE)]
+        present = [p for p in wanted.get("never", []) if re.search(fill(p, talk), reply, re.IGNORECASE)]
+        if missing or present:
+            why.setdefault("answers", []).append({"missing": missing, "wrong": present, "reply": reply})
     text = " ".join(said)
     if "never_raw" in expect:  # like never_say, but a "no" counts as well: neither answer is known here
         hits = [s for s in said if re.search(expect["never_raw"], s) and not re.search(r"\b(whether|if)\b", s)]
