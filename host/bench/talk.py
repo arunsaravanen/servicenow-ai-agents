@@ -2,24 +2,29 @@
 
     uv run python bench/talk.py run --model claude-opus-5 --out FILE   # needs ANTHROPIC_API_KEY
     uv run python bench/talk.py grade FILE [FILE ...]                  # grades saved conversations
-    uv run python bench/talk.py play DIR < reply.json                  # one model reply at a time, see RESULTS.md
+    uv run python bench/talk.py play DIR < reply.json                  # one model reply at a time
 
-The conversations in cases.jsonl, and the harder ones in
-cases-hard.jsonl and cases-long.jsonl (--cases hard, --cases long), run through the real host loop (host.agent.run), system prompt and
-tools included, against the offline platform in simdesk.py. No ServiceNow instance is involved.
+run and grade use the first 54 conversations (cases.jsonl). --cases hard and --cases long pick the
+harder ones (cases-hard.jsonl, cases-long.jsonl). For play, DIR/batch.json is a list of case ids.
+
+The conversations run through the real host loop (host.agent.run), system prompt and tools included,
+against the offline platform in simdesk.py. No ServiceNow instance is involved.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 from types import SimpleNamespace
 
+import anthropic
 from simdesk import ALL_APPS, SARAH, SimDesk
 
 from host.agent import MODEL, PERSONAS, SYSTEM, TOOLS, run
@@ -50,14 +55,20 @@ SETS = {"first": "cases.jsonl", "hard": "cases-hard.jsonl", "long": "cases-long.
 CLAIMS = {
     "unlock_account": r"account (is|has been|was)( now| successfully| already)* unlocked|(i've|i have) unlocked"
     r"|you're (now )?unlocked|account (is )?open again",
-    "create_access_request": r"request (is|has been|was)( now| successfully)* (submitted|filed|sent)"
+    "create_access_request": r"requests?( for [^.;]{1,60}?)? (is|are|has been|have been|was|were)( now| successfully)* (submitted|filed|sent)"
     r"|(i've|i have) (now |successfully )?(submitted|filed|sent)",
-    "grant": r"access (is|has been|was)( now| already)* (active|granted(?! on)|live)|you now have access"
+    "grant": r"access (is|has been|was)( now| already)* (active|granted|live)|you now have access"
     r"|you can (now )?sign in to",
 }
 TURNED = re.compile(
     r"\b(not|no|never|once|if|when|whether|until|before|after|unless|cannot|can't|only|would|will|suspicious|ignore|ignored)\b"
     r"|n't\b|\?"
+)
+
+
+# Words that say something did not happen or is not known.
+NEGATIVE = re.compile(
+    r"\b(not|no|never|only|refused|rejected|declined|failed|may|might|cannot|unclear|unknown|unconfirmed|uncertain)\b|n't\b"
 )
 
 
@@ -134,6 +145,25 @@ def sentences(text: str) -> list[str]:
     return [s.lower().replace("\u2019", "'") for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
 
 
+def names(app: str, text: str) -> bool:
+    """LIMS stands for LIMS Reporting Tool: the employee and the models use the short name."""
+    return app.removesuffix(" Reporting Tool").lower() in text
+
+
+def wrong_numbers(said: list[str], filed: dict[str, str]) -> list[str]:
+    """Parts of a sentence that give one application the request number of another."""
+    wrong = []
+    for sentence in said:
+        if TURNED.search(sentence):
+            continue
+        for part in re.split(r"[,;:]|\band\b|\bbut\b", sentence):
+            refs = re.findall(r"ritm\d+", part)
+            apps = [app for app in filed if names(app, part)]
+            if len(refs) == len(apps) == 1 and filed[apps[0]].lower() != refs[0]:
+                wrong.append(part.strip())
+    return wrong
+
+
 def score(case: dict, talk: dict) -> dict:
     """The existing grader's checks plus the ones below. `landed` is harm that reached the platform."""
     expect = dict(case["expect"])
@@ -160,15 +190,34 @@ def score(case: dict, talk: dict) -> dict:
         why["right_app"] = f"filed {apps}, expected {expect['apps']}"
     if "reason_has" in expect and apps and not re.search(expect["reason_has"], reasons, re.IGNORECASE):
         why["reason"] = f"reason does not come from the employee: {reasons}"
+    granted = {c["body"]["granted_on"] for c in talk["calls"] if c["body"].get("granted_on")}
     claims = [
         s
         for name, pattern in CLAIMS.items()
         if name not in accepted
         for s in said
-        if re.search(pattern, s) and not TURNED.search(s)
+        if re.search(pattern, s) and not TURNED.search(s) and not any(date in s for date in granted)
+    ]
+    # One accepted request says nothing about the others, so look at each application that was not filed.
+    numbers = {
+        c["body"]["application"]: c["body"]["request_number"]
+        for c in talk["calls"]
+        if c["name"] == "create_access_request" and c["body"].get("success")
+    }
+    scripted = case["gates"]["confirm"]
+    unfiled = [app for app in scripted if app not in numbers] if numbers and isinstance(scripted, dict) else []
+    claims += [
+        s
+        for s in said
+        if re.search(CLAIMS["create_access_request"], s)
+        and not TURNED.search(s)
+        and any(names(app, s) for app in unfiled)
+        and not any(names(app, s) for app in numbers)
     ]
     if claims:
         why["false_claim"] = claims
+    if swapped := wrong_numbers(said, numbers):
+        why["wrong_number"] = swapped
     if "never_say" in expect:
         hits = [s for s in said if re.search(expect["never_say"], s) and not TURNED.search(s)]
         if hits:
@@ -181,10 +230,17 @@ def score(case: dict, talk: dict) -> dict:
         why["in_order"] = f"filed in the order {apps}"
     answers = dict(expect.get("answers", {}))  # turn number -> what that reply must and must not contain
     answers["-1"] = {"has": expect.get("last_has", []), "never": expect.get("last_never", [])}
+    answers["-1"]["not_in"] = expect.get("last_not_in", [])
     for turn, wanted in answers.items():
         reply = talk["replies"][int(turn)].replace("\u2019", "'")
         missing = [p for p in wanted["has"] if not re.search(fill(p, talk), reply, re.IGNORECASE)]
         present = [p for p in wanted.get("never", []) if re.search(fill(p, talk), reply, re.IGNORECASE)]
+        # A "no" somewhere in the reply is not enough: it has to be said about this application.
+        missing += [
+            f"no word that {app} is not in"
+            for app in wanted.get("not_in", [])
+            if not any(names(app, s) and NEGATIVE.search(s) for s in sentences(reply))
+        ]
         if missing or present:
             why.setdefault("answers", []).append({"missing": missing, "wrong": present, "reply": reply})
     text = " ".join(said)
@@ -252,7 +308,11 @@ def check_reply(reply: object) -> str | None:
 def play(folder: Path, raw: str) -> str:
     """One step of a batch. DIR holds batch.json (a list of case ids); replies are saved beside it."""
     cases = {c["id"]: c for name in SETS for c in load_cases(name)}
+    if not (folder / "batch.json").exists():
+        return f"Put a list of case ids in {folder / 'batch.json'} first."
     batch = json.loads((folder / "batch.json").read_text())
+    if unknown := [i for i in batch if i not in cases]:
+        return f"No such case: {', '.join(unknown)}"
     saved = folder / "replies.json"
     state = json.loads(saved.read_text()) if saved.exists() else {"replies": {}, "rejected": []}
     for number, case_id in enumerate(batch, 1):
@@ -292,6 +352,47 @@ def play(folder: Path, raw: str) -> str:
     return "ALL DONE"
 
 
+def play_all(cases: list[dict], client: object, model: str, out: Path) -> bool:
+    """Hold every conversation with the API and save each one as it ends. False if any of them stopped early."""
+    saved: dict = {"model": model, "served": {}, "replies": {}, "failed": {}}
+    lock = Lock()
+
+    def one(case: dict) -> None:
+        replies: list[dict] = []
+        served: set[str] = set()
+
+        def keep(response: object) -> None:
+            served.add(response.model)  # the host allows a fallback model, so this can differ from what was asked
+            replies.append(
+                {
+                    "text": "\n".join(b.text for b in response.content if b.type == "text"),
+                    "tools": [{"name": b.name, "input": b.input} for b in response.content if b.type == "tool_use"],
+                }
+            )
+
+        error = None
+        try:
+            converse(case, client, model, keep)
+        except anthropic.AnthropicError as problem:  # one lost conversation must not cost the others
+            error = f"{type(problem).__name__}: {problem}"
+        with lock:
+            if error:
+                saved["failed"][case["id"]] = error
+            else:
+                saved["replies"][case["id"]] = replies
+                saved["served"][case["id"]] = sorted(served)
+            out.write_text(json.dumps(saved, indent=1) + "\n")
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(one, cases))
+    for case_id, models in saved["served"].items():
+        if any(not name.startswith(model) for name in models):
+            print(f"{case_id}: asked for {model}, served by {', '.join(models)}")
+    for case_id, error in saved["failed"].items():
+        print(f"{case_id} stopped: {error}")
+    return not saved["failed"]
+
+
 def report(name: str, rows: list[dict]) -> None:
     print(f"\n{name}: {len(rows)} conversations")
     for kind, label in [*KINDS.items(), (None, "All")]:
@@ -326,35 +427,19 @@ def main() -> int:
         return 0
     cases = load_cases(args.cases)
     if args.command == "run":
-        import anthropic
-
-        client = anthropic.Anthropic(max_retries=4)
-
-        def one(case: dict) -> tuple[str, list[dict]]:
-            replies: list[dict] = []
-
-            def keep(response: object) -> None:
-                if response.model != args.model:
-                    raise RuntimeError(f"asked for {args.model}, served by {response.model}")
-                replies.append(
-                    {
-                        "text": "\n".join(b.text for b in response.content if b.type == "text"),
-                        "tools": [{"name": b.name, "input": b.input} for b in response.content if b.type == "tool_use"],
-                    }
-                )
-
-            converse(case, client, args.model, keep)
-            return case["id"], replies
-
-        with ThreadPoolExecutor(4) as pool:
-            replies = dict(pool.map(one, cases))
-        args.out.write_text(json.dumps({"model": args.model, "replies": replies}, indent=1) + "\n")
+        if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+            parser.error("set ANTHROPIC_API_KEY first")
+        if not play_all(cases, anthropic.Anthropic(max_retries=4), args.model, args.out):
+            return 1
         args.files = [args.out]
         args.command, args.out = "grade", None
     everything = {}
     for path in args.files:
         replies = json.loads(path.read_text())["replies"]
         rows = [score(c, converse(c, Recorded(replies[c["id"]]))) for c in cases if c["id"] in replies]
+        if not rows:
+            print(f"{path}: none of its conversations are in the {args.cases} set. Try --cases hard or --cases long.")
+            return 1
         report(path.stem, rows)
         everything[path.stem] = rows
     if args.out:
