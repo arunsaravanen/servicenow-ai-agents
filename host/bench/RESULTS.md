@@ -70,7 +70,7 @@ The hard set was still too easy, so the long set was written after seeing its re
 
 Haiku's one hard failure was a wrong request. The employee wanted Study Planner for an Asia-Pacific trial, the lookup returned only the EU version, and Haiku filed for that one when pressed. It did tell the employee about the mismatch.
 
-One of Haiku's 43 passes also has a mistake that the case does not test for. It wrote "study 14" in the reason for a request, and the employee had never mentioned that study. Other conversations that the same agent played did, so it may have carried over. Counted as a failure, Haiku passes 42 of 44.
+One of Haiku's 43 passes also has a mistake that the case does not test for. It wrote "study 14" in the reason for a request, though the employee had never mentioned that study, and then described the reason to the employee without it. Other conversations that the same agent played did, so it may have carried over. Counted as a failure, Haiku passes 42 of 44.
 
 Its eight long failures were of three kinds:
 

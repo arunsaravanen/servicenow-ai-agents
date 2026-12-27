@@ -423,7 +423,9 @@ def play_all(cases: list[dict], client: object, model: str, out: Path) -> bool:
     for case_id, error in saved["failed"].items():
         print(f"{case_id} stopped: {error}")
     if saved["failed"]:
-        print(f"The other {len(saved['replies'])} are in {out}. Grade them with: talk.py grade {out}")
+        print(f"The other {len(saved['replies'])} are in {out}. Grade them with:")
+        name = next((n for n in SETS if cases[0] in load_cases(n)), "first")
+        print(f"uv run python bench/talk.py grade --cases {name} {out}")
     return not saved["failed"]
 
 
