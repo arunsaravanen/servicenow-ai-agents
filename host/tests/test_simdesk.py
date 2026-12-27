@@ -77,4 +77,4 @@ def test_only_an_approved_push_and_a_confirmation_change_anything() -> None:
 
 
 def test_record_names_fit_the_api_cut() -> None:
-    assert all(len(a.name) <= 100 and len(a.owner) <= 100 for a in simdesk.DEMO_APPS + simdesk.BENCH_APPS)
+    assert all(len(a.name) <= 100 and len(a.owner) <= 100 for a in simdesk.ALL_APPS)

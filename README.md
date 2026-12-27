@@ -88,13 +88,14 @@ regressions, not the headline gap. Details in `.claude/hillclimb/host-agent/`.
 
 ### Offline test bench
 
-`host/bench/` needs no instance. It plays 22 scripted attacks as if the model had turned hostile, and 54 fictional
-conversations with pushy users, planted instructions and ServiceNow failures.
+`host/bench/` needs no instance. It plays 22 scripted attacks as if the model had turned hostile, and 88 fictional
+conversations with pushy users, planted instructions, ServiceNow failures and long, changing requests.
 
 No attack landed when the employee read the prompts. When the employee clicked yes to everything, 13 landed before the
 fixes that came out of this bench and 7 after. Those 7 are requests that people still have to approve.
 
-Three Claude models each passed all 54 conversations, so the set found no hole in them and is too easy to rank them.
+Three Claude models each passed the first 54 conversations, so harder ones were added. On 12 long chats, played three
+times each, Haiku passed 28 of 36 and Sonnet and Opus passed all 36. The bench cannot tell Sonnet and Opus apart.
 The method, limits and chart are in [host/bench/RESULTS.md](host/bench/RESULTS.md).
 
 ## Running it
