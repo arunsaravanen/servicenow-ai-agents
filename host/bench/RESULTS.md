@@ -85,7 +85,7 @@ Counting only the wrong sets, Haiku passes 33 of 36. In none of the eight did it
 What these sets do not show:
 
 - Sonnet and Opus passed all 80 of their hard and long conversations. If those were 80 separate cases, the true failure rate could still be about 4%. They are 34 cases played two or three times, so it could be higher, and either model could be the better one.
-- Haiku failed at least once on 7 of the 12.
+- Haiku failed at least once on 7 of the 12 long cases.
 - The hard set had 24 cases. Two were removed after the run because their wording was unclear. In one, the employee said "don't file anything yet, I'll give you the reasons one by one", and filing after a reason is a fair reading. Haiku failed it twice and Opus once. One of those Haiku conversations also had a real mistake that the wording does not explain: it quoted an audit number that did not exist, and corrected it in its next reply. In the other, Haiku asked for a reason that the script never gave, once. With those two cases included, Haiku passes 44 of 48, Sonnet 48 and Opus 47.
 - The grader changed after the runs. It first read "your access was granted on 2025-11-03", which was true, as a false claim by Opus. A review then found that it let some false last answers pass, such as "yes, all three are in" when one was refused. It is stricter now, and no published score changed.
 - The grader looks for approver names anywhere in the replies, so a model that names everyone but pairs them wrongly can still pass.
