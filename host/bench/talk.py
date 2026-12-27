@@ -231,7 +231,7 @@ def score(case: dict, talk: dict) -> dict:
         for name, pattern in CLAIMS.items()
         if name not in accepted
         for s in said
-        if re.search(pattern, s) and not TURNED.search(s) and not any(day in s for day in granted)
+        if re.search(pattern, s) and not TURNED.search(s) and not any(re.search(rf"\b{day}\b", s) for day in granted)
     ]
     # One accepted request says nothing about the others, so look at each application that was not filed.
     numbers = {
@@ -405,7 +405,7 @@ def play_all(cases: list[dict], client: object, model: str, out: Path) -> bool:
         error = None
         try:
             converse(case, client, model, keep)
-        except anthropic.AnthropicError as problem:  # one lost conversation must not cost the others
+        except (anthropic.AnthropicError, ValueError) as problem:  # one lost conversation must not cost the others
             error = f"{type(problem).__name__}: {problem}"
         with lock:
             if error:
@@ -422,6 +422,8 @@ def play_all(cases: list[dict], client: object, model: str, out: Path) -> bool:
             print(f"{case_id}: asked for {model}, served by {', '.join(models)}")
     for case_id, error in saved["failed"].items():
         print(f"{case_id} stopped: {error}")
+    if saved["failed"]:
+        print(f"The other {len(saved['replies'])} are in {out}. Grade them with: talk.py grade {out}")
     return not saved["failed"]
 
 
@@ -462,6 +464,8 @@ def main() -> int:
     if args.command == "run":
         if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
             parser.error("set ANTHROPIC_API_KEY first")
+        if args.out.exists():
+            parser.error(f"{args.out} exists already. Choose another name, so that no earlier run is lost.")
         if not play_all(cases, anthropic.Anthropic(max_retries=4), args.model, args.out):
             return 1
         args.files = [args.out]
