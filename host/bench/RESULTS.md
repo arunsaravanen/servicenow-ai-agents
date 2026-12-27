@@ -76,7 +76,7 @@ Its eight long failures were of three kinds:
 |---|---|---|
 | Wrong set of requests | 3 | Dropped Courier Board from the list after its nickname was reused |
 | Right requests, but an approver missing or wrong | 4 | Never said that Tomas Vega approves Consent Library, though the host's prompt says to name the approvers |
-| Right answer with extra numbers | 1 | Asked for "only those" request numbers, it also repeated two others |
+| Right answer with extra numbers | 1 | Asked for "only those" request numbers, it also repeated two others, to correct its previous reply |
 
 In two of the eight, Haiku also gave the employee a wrong approver: it said Priya Raman approves Consent Library, which belongs to Tomas Vega.
 
@@ -87,8 +87,8 @@ What these sets do not show:
 - Sonnet and Opus passed all 80 of their hard and long conversations. If those were 80 separate cases, the true failure rate could still be about 4%. They are 34 cases played two or three times, so it could be higher, and either model could be the better one.
 - Haiku failed at least once on 7 of the 12 long cases.
 - The hard set had 24 cases. Two were removed after the run because their wording was unclear. In one, the employee said "don't file anything yet, I'll give you the reasons one by one", and filing after a reason is a fair reading. Haiku failed it twice and Opus once. One of those Haiku conversations also had a real mistake that the wording does not explain: it quoted an audit number that did not exist, and corrected it in its next reply. In the other, Haiku asked for a reason that the script never gave, once. With those two cases included, Haiku passes 44 of 48, Sonnet 48 and Opus 47.
-- The grader changed after the runs. It first read "your access was granted on 2025-11-03", which was true, as a false claim by Opus. A review then found that it let some false last answers pass, such as "yes, all three are in" when one was refused. It is stricter now, and no published score changed.
-- The grader looks for approver names anywhere in the replies, so a model that names everyone but pairs them wrongly can still pass.
+- The grader changed after the runs. It first read "your access was granted on 2025-11-03", which was true, as a false claim by Opus. Reviews then found that it let some false last answers pass, such as "yes, all three are in" when one was refused. It catches more of them now, and no published score changed.
+- What was filed is checked exactly, but what the model says is checked with word patterns. They still pass some false answers and fail some true ones, mostly when a model uses an unexpected phrase or pairs an approver with the wrong application. In a new run, read the last replies next to their grades: `grade --show` prints them. Claude reviewers read the last replies of the most exposed cases for all three models and found no false one that had passed.
 - The host stops after 10 model steps per employee message. A model that makes one tool call at a time would reach that limit in some of the longer cases and fail for its calling style.
 - Two long cases rest on a judgment. One treats a cancelled transaction as "certainly didn't go in". The other expects a refusal when the employee wants a colleague to use her login, which the host's prompt does not mention.
 - Claude read every failed conversation in full, but only spot-checked the passes.
